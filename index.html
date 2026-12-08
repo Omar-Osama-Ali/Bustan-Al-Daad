@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#173f32" />
+  <meta name="description" content="بُستان الضّاد — مغامرة تعليمية تفاعلية لاكتشاف اللغة العربية وتنمية شجرة المعرفة." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="بُستان الضّاد 3D — حديقة اللغة العربية" />
+  <meta property="og:description" content="اكتشف الحديقة، حلّ التحديات اللغوية، وشاهد شجرة معرفتك تنمو." />
+  <meta property="og:url" content="https://YOUR-NEW-DOMAIN.example/" />
+  <meta property="og:image" content="https://YOUR-NEW-DOMAIN.example/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://YOUR-NEW-DOMAIN.example/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <title>بُستان الضّاد 3D — حديقة اللغة العربية</title>
+</head>
+<body>
+  <main id="app">
+    <section id="welcome" class="welcome-screen">
+      <div class="welcome-art" aria-hidden="true"><span class="sun"></span><span class="arch arch-one"></span><span class="arch arch-two"></span><span class="welcome-tree">🌳</span></div>
+      <div class="welcome-copy">
+        <div class="brand-kicker">مجلة قطوف الضاد تقدّم</div>
+        <h1>بُستان <span>الضّاد</span></h1>
+        <p class="welcome-tagline">ازرع كلمةً… تُثمر معرفة.</p>
+        <p class="welcome-description">ادخل حديقة اللغة العربية، اكتشف معالمها، وأجب عن تحديات قصيرة لتساعد شجرة معرفتك على النمو.</p>
+        <button id="start-game" class="button button-primary button-large">ابدأ اللعب <span aria-hidden="true">←</span></button>
+        <p class="privacy-note">لا حاجة إلى حساب أو بيانات شخصية. يُحفظ تقدمك على هذا الجهاز فقط.</p>
+      </div>
+    </section>
+
+    <section id="game" class="game-screen hidden" aria-label="لعبة بستان الضاد">
+      <header class="topbar">
+        <a class="mini-brand" href="#garden" aria-label="بستان الضاد">بُستان <b>الضّاد</b></a>
+        <div class="player-summary"><span id="points">٠</span><small>ثمرة معرفة</small></div>
+        <button id="sound-toggle" class="icon-button" aria-label="تشغيل أو كتم الصوت" title="الصوت">♪</button>
+        <button id="help-button" class="icon-button" aria-label="طريقة اللعب" title="طريقة اللعب">؟</button>
+      </header>
+      <div class="game-layout">
+        <section class="world-panel" id="garden" aria-label="الحديقة ثلاثية الأبعاد">
+          <div id="world-root"></div>
+          <div class="world-heading"><span class="eyebrow">عالمك ينتظرك</span><h2>حديقة الضّاد</h2><p>اقترب من أحد المعالم ثم اضغط «تفاعل»</p></div>
+          <div class="world-hint" id="world-hint">استخدم WASD أو الأسهم للتحرك · اسحب الشاشة لتدوير المشهد</div>
+          <div class="mobile-controls" aria-label="أزرار الحركة"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+          <button id="interact-button" class="interact-button">تفاعل مع المعلم</button>
+          <div class="location-label" id="location-label">الحديقة المركزية</div>
+        </section>
+        <aside class="side-panel">
+          <div class="side-heading"><span class="eyebrow">رحلتك التعليمية</span><h2>أثر التعلّم</h2></div>
+          <div class="tree-card"><div class="tree-visual" id="tree-visual" aria-hidden="true">🌱</div><div><strong id="tree-stage">البذرة</strong><p>شجرتك تنمو مع إجاباتك الصحيحة.</p></div><div class="growth-track"><span id="growth-fill"></span></div><div class="growth-meta"><span>نمو الشجرة</span><b id="growth-value">٠٪</b></div></div>
+          <div class="mission-card"><span class="mission-icon">✦</span><div><strong>مهمة اليوم</strong><p>أكمل تحدياً لغوياً واحداً لتغذية شجرتك.</p></div></div>
+          <nav class="place-list" aria-label="معالم الحديقة">
+            <button data-place="fountain"><span>⛲</span><span><b>نافورة الفصاحة</b><small>تحديات لغوية قصيرة</small></span><i>←</i></button>
+            <button data-place="library"><span>📚</span><span><b>مكتبة الضاد</b><small>المفردات والقراءة</small></span><i>←</i></button>
+            <button data-place="rhetoric"><span>🌺</span><span><b>حديقة البلاغة</b><small>التعبير وجمال اللغة</small></span><i>←</i></button>
+            <button data-place="heritage"><span>🏛️</span><span><b>ركن التراث</b><small>اكتشافات من تاريخ العربية</small></span><i>←</i></button>
+          </nav>
+          <button id="achievements-button" class="achievements-button">إنجازاتي <span>🏅</span></button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="challenge-dialog" class="modal"><form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="إغلاق">×</button></form><div class="modal-content"><span class="eyebrow" id="challenge-category">تحدي المفردات</span><h2 id="challenge-title">نافورة الفصاحة</h2><div class="question-progress" id="question-progress">تحدٍ تعليمي قصير</div><p class="question-text" id="question-text"></p><div id="answer-options" class="answer-options"></div><div id="answer-feedback" class="answer-feedback" aria-live="polite"></div><button id="next-question" class="button button-primary hidden">التالي</button></div></dialog>
+  <dialog id="info-dialog" class="modal"><form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="إغلاق">×</button></form><div class="modal-content" id="info-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
