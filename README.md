@@ -14,7 +14,7 @@ Then open `http://localhost:8080`.
 
 ## Deploy
 
-Upload the contents of this folder to the new hosting repository. Configure the hosting root to serve `index.html`. Before production, replace every `YOUR-NEW-DOMAIN.example` occurrence in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with the actual HTTPS domain. If hosting under a repository subpath, update root-relative paths in `index.html`, `robots.txt`, `sitemap.xml`, and `site.webmanifest` accordingly.
+The current deployment target is GitHub Pages at `https://omar-osama-ali.github.io/Bustan-Al-Daad/`. The canonical URL, Open Graph URL, sitemap, robots file, favicon, and web manifest are configured for this repository subpath. Keep asset paths relative so they continue to work under `/Bustan-Al-Daad/`.
 
 ## Controls
 
@@ -52,4 +52,4 @@ The starter bank is intentionally small. It uses basic language concepts and a l
 
 ## Domain configuration
 
-The actual new domain has not been supplied. The placeholder is deliberate; do not deploy publicly with it unchanged.
+The published GitHub Pages URL is configured as the canonical deployment address. If the project moves to a custom domain, update the canonical URL, Open Graph URL, sitemap, and robots file together.
